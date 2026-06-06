@@ -59,6 +59,15 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "download_strategy": "fastest",
     "host_concurrency": {},
     "auto_rename": True,
+    # Zotero push backend: "local" (running Zotero app via Connector, no API key)
+    # or "web" (Zotero Web API; needs zotero_api_key + zotero_library_id).
+    "zotero_mode": "local",
+    "zotero_local_url": "http://localhost:23119",
+    # Save target for local mode: collection name or treeViewID ("C63"/"L1").
+    # Empty = My Library root (deterministic; never a random selected library).
+    "zotero_local_collection": "",
+    # Optional tag added to locally-imported items (e.g. "scansci-pdf").
+    "zotero_local_tag": "",
     "zotero_api_key": "",
     "zotero_library_type": "user",
     "zotero_library_id": "",

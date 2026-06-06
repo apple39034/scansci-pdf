@@ -152,6 +152,30 @@ Tier 5 (20s) ─ WebVPN / CARSI 机构代理
 | `scansci_pdf_citation` | 获取论文引文（BibTeX/RIS/EndNote） |
 | `scansci_pdf_import_bib` | 导入 .bib 文件并下载全部论文 |
 
+### Zotero 推送
+
+| 工具 | 描述 |
+|------|------|
+| `scansci_pdf_zotero_push` | 将已下载论文（元数据 + PDF）推送到 Zotero |
+
+支持两种后端，由 `zotero_mode` 决定：
+
+- **`local`（默认，推荐）** — 通过正在运行的 Zotero 应用内置的 Connector 服务
+  （默认 `http://localhost:23119`）直接写入**本地文库**。无需 API key、不经过云端，
+  条目和 PDF 即时落入本地库，本地运行的 Zotero MCP 插件可立刻检索到。默认存入
+  「我的文库」根目录，可用 `zotero_local_collection` 指定分类（分类名或 `C63`/`L1` 形式的 treeViewID）。
+- **`web`** — 通过 Zotero Web API（`api.zotero.org`）推送，需配置 `zotero_api_key`
+  和 `zotero_library_id`，随后由 Zotero 同步回本地。
+
+```
+# 本地模式（默认）：确保 Zotero 正在运行即可
+scansci_pdf_zotero_push  identifier=10.1038/s41586-020-2649-2
+
+# 指定存入某个分类、并打标签
+scansci_pdf_config_set key=zotero_local_collection value=发病率预测
+scansci_pdf_config_set key=zotero_local_tag value=scansci-pdf
+```
+
 ### 机构代理（WebVPN / CARSI / EZProxy）
 
 | 工具 | 描述 |
@@ -266,6 +290,10 @@ scansci_pdf_login(identifier="10.1126/science.aec6396")
 | `carsi_idp_name` | （空） | CARSI 机构名称 |
 | `flaresolverr_url` | `http://localhost:8191/v1` | FlareSolverr 服务地址 |
 | `use_tor_for_scihub` | `false` | Sci-Hub 使用 Tor |
+| `zotero_mode` | `local` | Zotero 推送后端：`local`（本地应用，无需 key）或 `web`（Web API） |
+| `zotero_local_url` | `http://localhost:23119` | 本地 Zotero Connector 地址 |
+| `zotero_local_collection` | （空） | 本地模式保存目标：分类名或 treeViewID，空=「我的文库」根目录 |
+| `zotero_local_tag` | （空） | 本地导入条目附加的标签 |
 
 ---
 
